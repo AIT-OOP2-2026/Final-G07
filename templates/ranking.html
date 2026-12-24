@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ランキング | 最悪UI入力選手権</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+</head>
+<body>
+    <header class="common-header">
+        <h1>ランキング</h1>
+        <a href="{{ url_for('start') }}">スタート画面に戻る</a>
+    </header>
+
+    <main class="common-main">
+        {% include '_ranking_table.html' %}
+    </main>
+</body>
+</html>

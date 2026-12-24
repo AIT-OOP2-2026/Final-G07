@@ -1,0 +1,18 @@
+{% if scores %}
+<table class="ranking-table">
+    <thead>
+        <tr><th>順位</th><th>ニックネーム</th><th>タイム（秒）</th></tr>
+    </thead>
+    <tbody>
+        {% for score in scores %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ score.nickname }}</td>
+            <td>{{ '%.2f' % (score.time_ms / 1000) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>まだ記録がありません。</p>
+{% endif %}
