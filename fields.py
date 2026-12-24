@@ -3,7 +3,7 @@
 # 項目を増やすときは、ここに1行足して、次の2つのファイルを作る
 #   static/js/<key>.js   … 画面を <key>-ui に作り、get<Key>() と reset<Key>() を用意する
 #   static/css/<key>.css … 見た目
-# お題（questions.py と TEST_QUESTION）にも、同じ key の正解を足す
+# お題（questions.py の get_random_question と TEST_QUESTION）にも、同じ key の正解を足す
 FIELDS = [
     {'key': 'name', 'label': '名前'},
     {'key': 'age', 'label': '年齢'},
@@ -14,5 +14,5 @@ FIELDS = [
 TEST_QUESTION = {
     'name': 'てすと',
     'age': '020',
-    'phone': '09012345678',
+    'phone': '09001234567',
 }
