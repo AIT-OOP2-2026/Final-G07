@@ -1,6 +1,7 @@
 from flask import Flask, render_template, jsonify, request
 from models import initialize_database, Score, NICKNAME_MAX_LENGTH
 from questions import get_random_question
+from fields import FIELDS, TEST_QUESTION
 
 # ランキングに表示する件数
 RANKING_LIMIT = 20
@@ -11,6 +12,11 @@ app = Flask(__name__)
 
 # データベースの初期化
 initialize_database()
+
+
+def is_test_mode():
+    """URLの最後に ?test=1 が付いていたらテストモード"""
+    return request.args.get('test') == '1'
 
 
 def get_top_scores(limit):
@@ -27,7 +33,12 @@ def start():
 # ゲーム画面
 @app.route('/game')
 def game():
-    return render_template('game.html', nickname_max_length=NICKNAME_MAX_LENGTH)
+    return render_template(
+        'game.html',
+        fields=FIELDS,
+        test_mode=is_test_mode(),
+        nickname_max_length=NICKNAME_MAX_LENGTH,
+    )
 
 
 # ランキング画面（クリアタイムが速い順）
@@ -39,6 +50,8 @@ def ranking():
 # お題を1つ渡す
 @app.route('/api/question')
 def api_question():
+    if is_test_mode():
+        return jsonify(TEST_QUESTION)
     return jsonify(get_random_question())
 
 
