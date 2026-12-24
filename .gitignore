@@ -1,6 +1,6 @@
 __pycache__/
 *.py[cod]
 instance/
-.db
+*.db
 *.sqlite3
 .env

@@ -4,7 +4,7 @@
 
 ## ルール
 
-1. スタートボタンを押すと、お題（架空の人の名前・電話番号・年齢）が表示され、タイマーが動き出す
+1. スタート画面でスタートボタンを押すとゲーム画面に移り、お題（架空の人の名前・電話番号・年齢）が表示され、タイマーが動き出す
 2. 最悪なUIで、お題と同じ内容を入力する
 3. 送信して、全部正しければクリア。ニックネームを入れると、タイムがランキングに載る
 4. 1つでも違うと「不備があります」とだけ表示され、入力が全部消える。どこが違うかは教えない
@@ -24,6 +24,7 @@
 
 ## 画面
 
+- スタート画面：スタートボタン、ランキング（上位だけ）
 - ゲーム画面：お題、タイマー、入力UI、送信、リセット
 - ランキング画面：クリアタイムが速い順
 
@@ -43,7 +44,7 @@
 | 右前：年齢 | `static/js/age.js` | `age-ui` | `getAge()` | `resetAge()` |
 | 左後ろ：黒電話 | `static/js/phone.js` | `phone-ui` | `getPhone()` | `resetPhone()` |
 
-- 左前：`app.py`、`templates/game.html`、`templates/ranking.html`、`static/js/game.js`
+- 左前：`app.py`、`templates/start.html`、`templates/game.html`、`templates/ranking.html`、`static/js/game.js`
 - まだ入力していないときは、空文字 `""` を渡す
 - CSSもUIごとに分ける（例：`static/css/age.css`）。クラス名は `age-` のように項目名で始める
 
@@ -58,7 +59,9 @@ Final-G07/
 │   ├── db.py              左前
 │   └── score.py           左前（ニックネームとタイム）
 ├── templates/
+│   ├── start.html         左前（スタート画面）
 │   ├── game.html          左前（ゲーム画面）
+│   ├── _ranking_table.html 左前（ランキング表の部品）
 │   └── ranking.html       左前（ランキング画面）
 ├── static/
 │   ├── css/
@@ -80,7 +83,8 @@ Final-G07/
 
 | URL | すること | 中身 |
 |---|---|---|
-| `GET /` | ゲーム画面を開く | |
+| `GET /` | スタート画面を開く | |
+| `GET /game` | ゲーム画面を開く | |
 | `GET /ranking` | ランキング画面を開く | |
 | `GET /api/question` | お題を1つもらう | `{"name": "さとうはな", "age": "020", "phone": "09012345678"}` |
 | `POST /api/scores` | タイムを保存する | `{"nickname": "たろう", "time_ms": 83500}` |

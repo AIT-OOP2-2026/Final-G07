@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>最悪UI入力選手権</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+</head>
+<body>
+    <header class="common-header">
+        <h1>最悪UI入力選手権</h1>
+    </header>
+
+    <main class="common-main">
+        <section class="start-hero">
+            <p>お題の名前・年齢・電話番号を、最悪なUIでどれだけ速く入力できるか競おう。</p>
+            <a class="start-button" href="{{ url_for('game') }}">スタート</a>
+        </section>
+
+        <section class="start-ranking">
+            <h2>ランキング</h2>
+            {% include '_ranking_table.html' %}
+            <p><a href="{{ url_for('ranking') }}">もっと見る</a></p>
+        </section>
+    </main>
+</body>
+</html>
