@@ -1,0 +1,21 @@
+.age-cell {
+  display: inline-block;
+  width: 3rem;
+  margin-right: 8px;
+  padding: 8px 0;
+  border: 2px solid #ddd;
+  background-color: #f4f4f4;
+  font-size: 2rem;
+  text-align: center;
+}
+
+/* 止めた桁 */
+.age-stopped {
+  border-color: #333;
+  background-color: #fff;
+}
+
+.age-button {
+  padding: 8px 16px;
+  font-size: 1rem;
+}
