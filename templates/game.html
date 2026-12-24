@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>最悪UI入力選手権</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/name.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/age.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/phone.css') }}">
+    {% for field in fields %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/' ~ field.key ~ '.css') }}">
+    {% endfor %}
 </head>
 <body>
     <header class="common-header">
@@ -20,30 +20,28 @@
         <section class="game-status">
             <div class="game-timer">タイム：<span id="timer">0.00</span> 秒</div>
             <dl id="question" class="game-question" hidden>
-                <dt>名前</dt><dd id="question-name"></dd>
-                <dt>年齢</dt><dd id="question-age"></dd>
-                <dt>電話番号</dt><dd id="question-phone"></dd>
+                {% for field in fields %}
+                <dt>{{ field.label }}</dt><dd id="question-{{ field.key }}"></dd>
+                {% endfor %}
             </dl>
         </section>
 
-        <!-- 入力UI（各担当のJSがここに描画する） -->
+        <!-- 入力UI（各担当のJSがここに描画する）。game.jsが1つずつ表示する -->
         <section id="input-area" class="game-inputs">
-            <div class="game-input">
-                <h2>名前</h2>
-                <div id="name-ui"></div>
+            {% for field in fields %}
+            <div class="game-input" data-key="{{ field.key }}" hidden>
+                <h2>{{ field.label }}</h2>
+                <div id="{{ field.key }}-ui"></div>
             </div>
-            <div class="game-input">
-                <h2>年齢</h2>
-                <div id="age-ui"></div>
-            </div>
-            <div class="game-input">
-                <h2>電話番号</h2>
-                <div id="phone-ui"></div>
-            </div>
+            {% endfor %}
 
             <div class="game-actions">
-                <button id="submit-button" type="button">送信</button>
+                <button id="next-button" type="button">次へ</button>
+                <button id="submit-button" type="button" hidden>送信</button>
                 <button id="reset-button" type="button">リセット</button>
+                {% if test_mode %}
+                <button id="cheat-button" type="button">【テスト用】正解を入れる</button>
+                {% endif %}
             </div>
             <p id="message" class="game-message" role="status"></p>
         </section>
@@ -61,9 +59,9 @@
         </section>
     </main>
 
-    <script src="{{ url_for('static', filename='js/name.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/age.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/phone.js') }}"></script>
+    {% for field in fields %}
+    <script src="{{ url_for('static', filename='js/' ~ field.key ~ '.js') }}"></script>
+    {% endfor %}
     <script src="{{ url_for('static', filename='js/game.js') }}"></script>
 </body>
 </html>
