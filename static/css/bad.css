@@ -1,0 +1,92 @@
+/* UIをわざと使いにくくする見た目 */
+
+/* お題：背景とほぼ同じ色。マウスを乗せた所だけ見える */
+.game-question dd {
+    color: #f1f1f1;
+    cursor: help;
+}
+
+.game-question dd:hover {
+    color: var(--color-text);
+}
+
+/* 急かす表示 */
+.bad-hurry {
+    margin-bottom: var(--space);
+    padding: var(--space);
+    border: 4px solid #d00;
+    background: #ff0;
+    color: #d00;
+    font-size: 1.3rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.bad-hurry p {
+    margin: 0;
+}
+
+.bad-hurry-rank {
+    font-size: 2.5rem;
+}
+
+/* 上から出るウィンドウ。画面全体をおおうので、OKを押すまで操作できない */
+.bad-popup:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.bad-popup-window {
+    width: min(400px, 90vw);
+    margin: 0 auto;
+    padding: calc(var(--space) * 2);
+    border-radius: 0 0 8px 8px;
+    background: #fff;
+    font-size: 1.2rem;
+    text-align: center;
+    animation: bad-popup-down 0.4s ease-out;
+}
+
+@keyframes bad-popup-down {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(0); }
+}
+
+/* 確認のチェック：どれも同じ見た目にして、はずれを目立たせない */
+.bad-checks {
+    margin-bottom: var(--space);
+}
+
+.bad-check {
+    display: block;
+    padding: 4px 0;
+    color: #888;
+    font-size: 0.8rem;
+}
+
+/* ボタン：押すべき「次へ」「送信」は目立たず、押すと全部消える「リセット」が目立つ */
+.game-actions {
+    align-items: center;
+}
+
+#next-button,
+#submit-button {
+    padding: 2px;
+    border: none;
+    background: none;
+    color: #bbb;
+    font-size: 0.7rem;
+}
+
+#reset-button {
+    padding: 16px 48px;
+    border: none;
+    border-radius: 8px;
+    background: #1a73e8;
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+}

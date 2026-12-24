@@ -8,6 +8,7 @@
     {% for field in fields %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/' ~ field.key ~ '.css') }}">
     {% endfor %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bad.css') }}">
 </head>
 <body>
     <header class="common-header">
@@ -16,6 +17,20 @@
     </header>
 
     <main class="common-main">
+        <!-- 急かす表示（bad.js） -->
+        <div id="hurry" class="bad-hurry">
+            <p class="bad-hurry-rank">現在、上位 <span id="hurry-rank"></span>% です</p>
+            <p id="hurry-message"></p>
+        </div>
+
+        <!-- 上から出るウィンドウ（bad.js） -->
+        <div id="popup" class="bad-popup" role="dialog" aria-labelledby="popup-message" hidden>
+            <div class="bad-popup-window">
+                <p id="popup-message"></p>
+                <button id="popup-ok" type="button">OK</button>
+            </div>
+        </div>
+
         <!-- お題とタイマー -->
         <section class="game-status">
             <div class="game-timer">タイム：<span id="timer">0.00</span> 秒</div>
@@ -34,6 +49,9 @@
                 <div id="{{ field.key }}-ui"></div>
             </div>
             {% endfor %}
+
+            <!-- 確認のチェック（bad.jsがここに描画する） -->
+            <div id="checks" class="bad-checks"></div>
 
             <div class="game-actions">
                 <button id="next-button" type="button">次へ</button>
@@ -62,6 +80,7 @@
     {% for field in fields %}
     <script src="{{ url_for('static', filename='js/' ~ field.key ~ '.js') }}"></script>
     {% endfor %}
+    <script src="{{ url_for('static', filename='js/bad.js') }}"></script>
     <script src="{{ url_for('static', filename='js/game.js') }}"></script>
 </body>
 </html>
