@@ -10,7 +10,7 @@
 4. 1つでも違うと「不備があります」とだけ表示され、入力が全部消えて最初の画面に戻る。どこが違うかは教えない
 5. 入力が消えても、タイマーは止まらない
 
-お題は10個くらい用意して、ランダムに1つ出す。
+お題は毎回ランダムに作る。名前は一覧から1つ選び、年齢は0〜100歳、電話番号は `0900000` で始まる架空の番号にする。
 
 リセットボタンを押しても、入力は全部消えて最初の画面に戻る。
 
@@ -55,7 +55,8 @@
 1. `fields.py` の `FIELDS` に `{'key': 'blood', 'label': '血液型'}` を足す（書いた順に画面が出る）
 2. `static/js/blood.js` を作り、`blood-ui` の中に画面を作る。`getBlood()` と `resetBlood()` を用意する
 3. `static/css/blood.css` を作る
-4. お題（`questions.py` と、`fields.py` の `TEST_QUESTION`）に `'blood': 'A'` のように正解を足す
+4. `questions.py` の `get_random_question()` に、お題の作り方を足す（例：`'blood': random.choice(['A', 'B', 'O', 'AB'])`）
+5. `fields.py` の `TEST_QUESTION` に、テスト用の正解を足す（例：`'blood': 'A'`）
 
 ### テストモード
 
@@ -101,7 +102,7 @@
 ```
 Final-G07/
 ├── app.py                 左前（画面を開く、お題を渡す、タイムを保存する）
-├── questions.py           右後ろ（お題の一覧）
+├── questions.py           右後ろ（お題をランダムに作る）
 ├── fields.py              右前（入力項目の一覧、テスト用のお題）
 ├── models/
 │   ├── __init__.py        左前
