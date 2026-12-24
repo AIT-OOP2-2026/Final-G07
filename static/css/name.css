@@ -1,0 +1,72 @@
+/* 名前入力UI（並びがバラバラの50音表） */
+
+.name-root {
+  max-width: 640px;
+  font-family: sans-serif;
+}
+
+/* 入力中の名前 */
+.name-display {
+  min-height: 1.6em;
+  margin-bottom: 10px;
+  padding: 6px 12px;
+  border: 2px solid #222;
+  border-radius: 8px;
+  background: #fff;
+  color: #222;
+  font-size: 28px;
+  letter-spacing: 0.08em;
+  word-break: break-all;
+}
+
+.name-display:empty::before {
+  content: "未入力";
+  color: #aaa;
+  font-size: 18px;
+  letter-spacing: normal;
+}
+
+/* 50音表（10列×5行） */
+.name-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.name-key {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px solid #222;
+  border-radius: 8px;
+  background: #fff;
+  color: #222;
+  font-family: inherit;
+  font-size: clamp(16px, 4vw, 24px);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.name-key:hover {
+  background: #f0f0f0;
+}
+
+.name-key:active {
+  background: #ddd;
+  transform: translateY(1px);
+}
+
+.name-key:focus-visible {
+  outline: 3px solid #4a90d9;
+  outline-offset: 1px;
+}
+
+@media (max-width: 480px) {
+  .name-grid {
+    gap: 4px;
+  }
+
+  .name-display {
+    font-size: 22px;
+  }
+}
