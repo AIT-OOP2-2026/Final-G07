@@ -14,5 +14,5 @@ FIELDS = [
 TEST_QUESTION = {
     'name': 'てすと',
     'age': '020',
-    'phone': '09012345678',
+    'phone': '09001234567',
 }
