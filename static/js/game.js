@@ -8,6 +8,8 @@ const TIMER_INTERVAL_MS = 10;
 const MS_PER_SECOND = 1000;
 const TIME_DIGITS = 2;
 const ERROR_MESSAGE = "不備があります";
+const CHECK_MESSAGE = "確認事項にチェックを付けてください";
+const TRAP_MESSAGE = "同意いただいたので、入力をリセットしました";
 
 // 入力画面の一覧（fields.pyの順番）。1つの要素が1画面
 const screens = [...document.querySelectorAll(".game-input")];
@@ -61,6 +63,7 @@ const showScreen = (number) => {
     const isLast = number === screens.length - 1;
     elements.nextButton.hidden = isLast;
     elements.submitButton.hidden = !isLast;
+    showChecks(handleTrap);
 };
 
 // 全部の入力を消して、最初の画面に戻す
@@ -118,16 +121,30 @@ const startGame = async () => {
     resetAllInputs();
     elements.message.textContent = "";
     startTimer();
+    startHurry();
 };
 
-const handleNext = () => {
+const goNext = () => {
     elements.message.textContent = "";
     showScreen(state.currentScreen + 1);
 };
 
+const handleNext = () => {
+    if (!isAllChecked()) {
+        elements.message.textContent = CHECK_MESSAGE;
+        return;
+    }
+    goNext();
+};
+
 const handleSubmit = () => {
+    if (!isAllChecked()) {
+        elements.message.textContent = CHECK_MESSAGE;
+        return;
+    }
     if (isAllCorrect()) {
         state.clearTimeMs = stopTimer();
+        stopHurry();
         elements.clearTime.textContent = formatSeconds(state.clearTimeMs);
         elements.inputArea.hidden = true;
         elements.clearArea.hidden = false;
@@ -143,14 +160,20 @@ const handleReset = () => {
     resetAllInputs();
 };
 
+// はずれのチェックを付けたとき。リセットと同じで、最初の画面に戻る
+const handleTrap = () => {
+    resetAllInputs();
+    elements.message.textContent = TRAP_MESSAGE;
+};
+
 // 【テスト用】今の画面を正解にする。最後の画面でなければ次へ進む
 const handleCheat = () => {
     const key = fieldKeys[state.currentScreen];
     state.cheatAnswers[key] = state.question[key];
     if (state.currentScreen < screens.length - 1) {
-        handleNext();
+        goNext();
     } else {
-        elements.message.textContent = "【テスト用】正解を入れました。送信してください";
+        elements.message.textContent = "【テスト用】正解を入れました。チェックを付けて送信してください";
     }
 };
 
